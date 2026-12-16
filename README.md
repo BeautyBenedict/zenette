@@ -31,7 +31,7 @@ Supported chains: Ethereum, BNB Smart Chain, Arbitrum One, Base, Optimism, Polyg
 
 1. Install the app using the link in the submission.
 2. Open any Jira issue and find the **Zenette: onchain status** panel.
-3. Pick a chain and enter the address of an upgradeable (EIP-1967) proxy on it. Leave **Record the live implementation** ticked and save.
+3. Pick **Ethereum** and enter `0xc3d688B66703497DAA19211EEdff47f25384cdc3` (Compound v3 cUSDC, an upgradeable proxy). Leave **Record the live implementation** ticked and save.
 4. You will see all checks green. Record a wrong expected admin wallet to see a red **DRIFT** finding with evidence.
 5. Open the **Zenette** project page to see every tracked contract.
 
