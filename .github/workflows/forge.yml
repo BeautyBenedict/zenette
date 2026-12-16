@@ -27,6 +27,7 @@ permissions:
 env:
   FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
   FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+  FORGE_DISABLE_ANALYTICS: 'true'
 
 jobs:
   forge:
