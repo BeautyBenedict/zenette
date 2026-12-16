@@ -13,6 +13,7 @@ on:
         options:
           - test
           - smoke
+          - devspace
           - register
           - deploy
           - install
@@ -52,6 +53,12 @@ jobs:
         run: |
           npm install -g @forge/cli
           forge settings set usage-analytics false
+
+      - name: Create Developer Space (once, before register)
+        if: inputs.action == 'devspace'
+        run: |
+          forge developer-spaces list --non-interactive || true
+          forge developer-spaces create zenette-dev --non-interactive
 
       - name: Register app (first time only)
         if: inputs.action == 'register'
