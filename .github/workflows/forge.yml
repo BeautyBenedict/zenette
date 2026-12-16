@@ -63,7 +63,7 @@ jobs:
       - name: Register app (first time only)
         if: inputs.action == 'register'
         run: |
-          forge register zenette --non-interactive --accept-terms
+          forge register zenette --non-interactive --accept-terms --developer-space-id 89c71673-96aa-4da5-b871-240bd716810b
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add manifest.yml
