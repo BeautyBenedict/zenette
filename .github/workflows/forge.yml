@@ -48,7 +48,9 @@ jobs:
 
       - name: Install Forge CLI
         if: inputs.action != 'test' && inputs.action != 'smoke'
-        run: npm install -g @forge/cli
+        run: |
+          npm install -g @forge/cli
+          forge settings set usage-analytics false
 
       - name: Register app (first time only)
         if: inputs.action == 'register'
