@@ -1,0 +1,81 @@
+name: Forge
+
+# Run from the GitHub app or site: Actions > Forge > Run workflow.
+# Needs two repository secrets: FORGE_EMAIL and FORGE_API_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        required: true
+        default: test
+        options:
+          - test
+          - smoke
+          - register
+          - deploy
+          - install
+          - upgrade
+      site:
+        description: Jira site for install/upgrade (example.atlassian.net)
+        required: false
+
+permissions:
+  contents: write
+
+env:
+  FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+  FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck and unit tests
+        run: |
+          npm run typecheck
+          npm test
+      - name: Live smoke test against mainnet
+        if: inputs.action == 'smoke'
+        run: npx tsx scripts/smoke.mts
+
+      - name: Install Forge CLI
+        if: inputs.action != 'test' && inputs.action != 'smoke'
+        run: npm install -g @forge/cli
+
+      - name: Register app (first time only)
+        if: inputs.action == 'register'
+        run: |
+          forge register zenette --non-interactive --accept-terms
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add manifest.yml
+          git commit -m "Record Forge app id" || echo "Nothing to commit"
+          git push
+
+      - name: Lint manifest
+        if: inputs.action == 'deploy'
+        run: forge lint --non-interactive
+
+      - name: Deploy to development
+        if: inputs.action == 'deploy'
+        run: forge deploy --non-interactive -e development
+
+      - name: Install on Jira site
+        if: inputs.action == 'install'
+        run: |
+          test -n "${{ inputs.site }}" || { echo "Fill in the site input"; exit 1; }
+          forge install --non-interactive -e development -p Jira -s "${{ inputs.site }}" --confirm-scopes
+
+      - name: Upgrade existing install
+        if: inputs.action == 'upgrade'
+        run: |
+          test -n "${{ inputs.site }}" || { echo "Fill in the site input"; exit 1; }
+          forge install --non-interactive --upgrade -e development -p Jira -s "${{ inputs.site }}" --confirm-scopes

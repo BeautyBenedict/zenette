@@ -1,0 +1,54 @@
+modules:
+  jira:issuePanel:
+    - key: zenette-issue-panel
+      title: Zenette: onchain status
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: issue-panel
+      render: native
+      resolver:
+        function: resolver
+  jira:projectPage:
+    - key: zenette-project-page
+      title: Zenette
+      resource: project-page
+      render: native
+      resolver:
+        function: resolver
+  scheduledTrigger:
+    - key: zenette-sweep
+      function: sweep
+      interval: hour
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: sweep
+      handler: index.sweep
+      timeoutSeconds: 300
+
+resources:
+  - key: issue-panel
+    path: src/frontend/issue-panel.tsx
+  - key: project-page
+    path: src/frontend/project-page.tsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - sourcify.dev
+        - ethereum-rpc.publicnode.com
+        - bsc-rpc.publicnode.com
+        - arbitrum-one-rpc.publicnode.com
+        - base-rpc.publicnode.com
+        - optimism-rpc.publicnode.com
+        - polygon-bor-rpc.publicnode.com
+
+app:
+  # Replaced by `forge register` on first setup (see README).
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-REGISTER
+  runtime:
+    name: nodejs22.x
