@@ -7,6 +7,15 @@ modules:
       render: native
       resolver:
         function: resolver
+  jira:issueContext:
+    - key: zenette-issue-context
+      title: "Zenette: onchain status"
+      label: "Onchain status"
+      description: Checks that live smart contracts still match what was approved.
+      resource: issue-panel
+      render: native
+      resolver:
+        function: resolver
   jira:projectPage:
     - key: zenette-project-page
       title: "Zenette"
