@@ -1,15 +1,14 @@
 modules:
   jira:issuePanel:
     - key: zenette-issue-panel
-      title: Zenette: onchain status
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      title: "Zenette: onchain status"
       resource: issue-panel
       render: native
       resolver:
         function: resolver
   jira:projectPage:
     - key: zenette-project-page
-      title: Zenette
+      title: "Zenette"
       resource: project-page
       render: native
       resolver:
