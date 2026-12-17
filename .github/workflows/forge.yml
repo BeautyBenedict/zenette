@@ -16,6 +16,7 @@ on:
           - devspace
           - register
           - deploy
+          - deploy-prod
           - install
           - upgrade
           - status
@@ -96,3 +97,9 @@ jobs:
         run: |
           test -n "${{ inputs.site }}" || { echo "Fill in the site input"; exit 1; }
           forge install --non-interactive --upgrade -e development -p Jira -s "${{ inputs.site }}" --confirm-scopes
+
+      - name: Deploy to production
+        if: inputs.action == 'deploy-prod'
+        run: |
+          forge lint --non-interactive
+          forge deploy --non-interactive -e production

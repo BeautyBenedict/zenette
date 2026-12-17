@@ -4,7 +4,7 @@ export class RpcError extends Error {}
 
 export function normalizeAddress(a: string): string {
   const s = a.trim().toLowerCase();
-  if (!/^0x[0-9a-f]{40}$/.test(s)) throw new RpcError(`Not a valid address: ${a}`);
+  if (!/^0x[0-9a-f]{40}$/.test(s)) throw new RpcError(`That is not a valid address. It should start with 0x followed by 40 characters (42 in total).`);
   return s;
 }
 
