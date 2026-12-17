@@ -37,8 +37,8 @@ export async function saveApproval(issueKey: string, input: ApprovalInput): Prom
 
   const rec: Record = { issueKey: issueKey.toUpperCase(), approval };
   rec.report = await runChecks(approval, fetchFn);
-  // First check after approving: don't alert, the person just looked at it.
-  rec.lastNotified = rec.report.overall;
+  // Leave lastNotified unset: if this approval is already drifting, the next
+  // re-check or hourly sweep posts the Jira comment once.
   await putRecord(rec);
   return rec;
 }
