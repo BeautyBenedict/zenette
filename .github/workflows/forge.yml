@@ -17,6 +17,7 @@ on:
           - register
           - deploy
           - deploy-prod
+          - uninstall-dev
           - install
           - upgrade
           - status
@@ -103,3 +104,9 @@ jobs:
         run: |
           forge lint --non-interactive
           forge deploy --non-interactive -e production
+
+      - name: Uninstall development install
+        if: inputs.action == 'uninstall-dev'
+        run: |
+          test -n "${{ inputs.site }}" || { echo "Fill in the site input"; exit 1; }
+          forge uninstall --non-interactive -e development -p Jira -s "${{ inputs.site }}"
