@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenette: approved in Jira, still true onchain</title>
+<meta name="description" content="A read-only Jira app that checks whether a smart contract that is live onchain still matches what the team approved.">
+<style>
+:root{--bg:#0a0f1f;--fg:#eef2ff;--mut:#8fa0c8;--card:#121a33;--line:#2b3a72;--blue:#4c9aff;--green:#36d399;--red:#ff5d6c}
+@media(prefers-color-scheme:light){:root{--bg:#f6f8ff;--fg:#0f1737;--mut:#4d5a85;--card:#fff;--line:#d3dbf5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:28px;margin:56px 0 12px}.mut{color:var(--mut)}
+.btn{display:inline-block;background:var(--blue);color:#06142e;font-weight:700;padding:14px 24px;border-radius:12px;text-decoration:none;margin:8px 12px 8px 0}
+.btn.alt{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
+.shots figure{margin:0}.shots img{width:100%;border-radius:16px;border:1px solid var(--line)}
+figcaption{color:var(--mut);font-size:15px;margin-top:8px}
+code{background:var(--card);border:1px solid var(--line);padding:2px 6px;border-radius:6px;word-break:break-all}
+ol li{margin:8px 0}
+</style></head><body><main>
+<p class="mut">Atlassian Codegeist 2026 · Apps for Specialized Industries</p>
+<h1>Zenette</h1>
+<p style="font-size:24px;margin:0 0 20px">Approved in Jira, still true onchain.</p>
+<p class="mut" style="max-width:700px">A Jira app for smart contract teams. It checks whether the contract that is live onchain still matches what the team approved, and tells the team in the ticket when it doesn't. Read-only: no wallet connection, no keys, nothing signed.</p>
+<a class="btn" href="https://developer.atlassian.com/console/install/24e238fc-c763-4562-a439-114bcb9d40a4?signature=AYABePtCavt%2F6MyVsOyMxiNIzlMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBcxyQXB9AbrA3%2B2uvgG1qfQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDIaxNcQ7lENBqW5guwIBEIA7hqq9yxS6Tdz9CHWFi2ZL51jXZZCA1lVoukinRWpnRykKJUksh8vfqD8JxNOdr2fIlWv47%2FTvxTLKZa0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEfMTVQJVqFwrLSsv8%2FxXMPAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDLr5kpt5Azaue0VGAgEQgDtAuNQV8zp2Dqk5uzp9qKOsCeOam3IWVM1ak56xS94MiDK8WZzH8%2BfJvc3V5%2FBrvKnsao4zsGM4fmnmPgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQOu%2BIFu1LXoofAEOz%2BJsaYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy8GmaEivQoInIj2U8CARCAOzPnwaFDchlCHTVJeYoUOcKWmEx%2BoSOojsnNdVjLWS8gbnBVwO06Dfhj1WUSlF6ARgyxuriBhE9G288GAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIwTdz3vg0F%2Fb0nr2Rjmql7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOMyQy%2BRvXS%2Fw9YUeePUgEi6g%2B1V0XunHiwED%2BiZWxJbNelgeua23B%2BfjOlVFYCNU%2FqvkClhvZcTumCIOe6eQX5dM%3D&product=jira">Install on your Jira site</a><a class="btn alt" href="https://github.com/BeautyBenedict/zenette">Source code</a>
+<h2>What it checks</h2>
+<div class="grid">
+<div class="card"><b>Deployed</b><br><span class="mut">Code exists at the approved address on the approved chain.</span></div>
+<div class="card"><b>Verified</b><br><span class="mut">Source is verified on Sourcify.</span></div>
+<div class="card"><b>Implementation</b><br><span class="mut">The proxy still points to the implementation the team approved.</span></div>
+<div class="card"><b>Admin</b><br><span class="mut">The proxy admin or owner is still the expected wallet.</span></div>
+</div>
+<h2>See it</h2>
+<div class="shots">
+<figure><img src="install.png" alt="Zenette installing on a Jira site"><figcaption>Installed from a link on any Jira site.</figcaption></figure>
+<figure><img src="panel-green.png" alt="Zenette panel on a Jira issue with all checks matching"><figcaption>On a Jira issue: Compound v3 USDC on Ethereum, live data, checks matching.</figcaption></figure>
+<figure><img src="panel-drift.png" alt="Zenette panel showing drift and a Jira comment"><figcaption>Admin differs from the approved wallet: red DRIFT, and a comment posted on the ticket. In this demo the expected admin was set wrong on purpose.</figcaption></figure>
+</div>
+<h2>Try it (about 5 minutes)</h2>
+<ol>
+<li>Use a Jira Cloud site you administer. A free one works: <a href="https://www.atlassian.com/software/jira/free">atlassian.com/software/jira/free</a>.</li>
+<li>Open the <a href="https://developer.atlassian.com/console/install/24e238fc-c763-4562-a439-114bcb9d40a4?signature=AYABePtCavt%2F6MyVsOyMxiNIzlMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBcxyQXB9AbrA3%2B2uvgG1qfQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDIaxNcQ7lENBqW5guwIBEIA7hqq9yxS6Tdz9CHWFi2ZL51jXZZCA1lVoukinRWpnRykKJUksh8vfqD8JxNOdr2fIlWv47%2FTvxTLKZa0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEfMTVQJVqFwrLSsv8%2FxXMPAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDLr5kpt5Azaue0VGAgEQgDtAuNQV8zp2Dqk5uzp9qKOsCeOam3IWVM1ak56xS94MiDK8WZzH8%2BfJvc3V5%2FBrvKnsao4zsGM4fmnmPgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQOu%2BIFu1LXoofAEOz%2BJsaYAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy8GmaEivQoInIj2U8CARCAOzPnwaFDchlCHTVJeYoUOcKWmEx%2BoSOojsnNdVjLWS8gbnBVwO06Dfhj1WUSlF6ARgyxuriBhE9G288GAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIwTdz3vg0F%2Fb0nr2Rjmql7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJOMyQy%2BRvXS%2Fw9YUeePUgEi6g%2B1V0XunHiwED%2BiZWxJbNelgeua23B%2BfjOlVFYCNU%2FqvkClhvZcTumCIOe6eQX5dM%3D&product=jira">install link</a>, choose <b>Jira</b> and your site.</li>
+<li>Open any issue. In the right column, under <b>Apps</b>, open <b>Zenette: onchain status</b>.</li>
+<li>Choose Ethereum and enter <code>0xc3d688B66703497DAA19211EEdff47f25384cdc3</code> (Compound v3 cUSDC, an upgradeable proxy). Leave <i>Record the live implementation</i> ticked and save. All checks match.</li>
+<li>Choose <b>Edit approval</b>, enter any other wallet as expected admin, save, then <b>Re-check now</b>. You get a red DRIFT finding and a comment on the issue.</li>
+<li>The <b>Zenette</b> project page lists every tracked contract.</li>
+</ol>
+<p class="mut">Zenette stores only issue keys and contract addresses in Forge storage. <a href="https://github.com/BeautyBenedict/zenette/blob/main/PRIVACY.md">Privacy policy</a>. Built on Atlassian Forge. Rovo is not required.</p>
+</main></body></html>
